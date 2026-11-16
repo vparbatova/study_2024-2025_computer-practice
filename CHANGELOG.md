@@ -4,6 +4,50 @@
 
 
 
+All notable changes to this project will be documented in this file.
+
+
+
+The format is based on \[Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+
+and this project adheres to \[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+
+
+\## \[Unreleased]
+
+
+
+\## \[1.0.0] - 2026-11-16
+
+
+
+\### Added
+
+
+
+\- Лабораторная работа №6: решение моделей в непрерывном и дискретном времени на Julia.
+
+\- Примеры из методички: экспоненциальный рост, система Лоренца, модель Лотки–Вольтерры.
+
+\- Задания 1–8: Мальтус, логистическая модель, SIR, SEIR, дискретная Лотки–Вольтерра, конкуренция, гармонические осцилляторы.
+
+\- Графики и фазовые портреты сохранены в папку `images/`.
+
+\- Для анимаций приведены листинги кода (GIF не включены в презентацию).
+
+\- Отчёт оформлен по шаблону (Markdown/Pandoc).
+
+\- Презентация оформлена по шаблону (Quarto/reveal.js + beamer).
+
+
+
+\[Unreleased]: https://github.com/ВАШ\_НИК/lab06/compare/v1.0.0...HEAD
+
+\[1.0.0]: https://github.com/ВАШ\_НИК/lab06/releases/tag/v1.0.0
+
+
+
 \## \[4.0.0] - 2026-10-13
 
 
@@ -51,8 +95,4 @@
 \### Added
 
 \- Лабораторная работа №2: решение и отчёт
-
-
-
-
 
