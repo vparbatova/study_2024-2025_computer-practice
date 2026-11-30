@@ -1,10 +1,8 @@
 ---
 ## Author
 author:
-  name: Дмитрий Сергеевич Кулябов
-  degrees: DSc
-  orcid: 0000-0002-0877-7063
-  email: kulyabov-ds@rudn.ru
+  name: Арбатова Варвара Петровна
+  email: 1132236020@rudn.ru
   affiliation:
     - name: Российский университет дружбы народов
       country: Российская Федерация
@@ -13,8 +11,8 @@ author:
       address: ул. Миклухо-Маклая, д. 6
 
 ## Title
-title: "Шаблон отчёта по лабораторной работе"
-subtitle: "Простейший вариант"
+title: "Отчёт по лабораторной работе №7"
+subtitle: "Компьютерный практикум по статистическому анализу"
 license: "CC BY"
 abstract: |
   В данном отчёте представлены результаты выполнения лабораторной работы по теме ...
@@ -29,130 +27,503 @@ keywords: [лабораторная работа, шаблон, Markdown, Pandoc
 
 ## Актуальность
 
-Здесь обосновывается, почему данная работа важна, какое место она занимает в курсе или в научной проблематике.
+Обработка и анализ данных — неотъемлемая часть исследовательской деятельности. Выявление связей и закономерностей в неструктурированных данных больших размерностей позволяет строить прогнозные модели. Julia предоставляет специализированные пакеты, наследующие лучшие практики R и Python, для решения таких задач.
 
 ## Цель работы
 
-Здесь приводится формулировка цели лабораторной работы.
-Формулировки цели для каждой лабораторной работы приведены в методических указаниях.
-
-Цель данного шаблона --- максимально упростить подготовку отчётов по лабораторным работам.
-Модифицируя данный шаблон, студенты смогут без труда подготовить отчёт по лабораторным работам, а также познакомиться с основными возможностями разметки Markdown.
-
+Освоение специализированных пакетов Julia для обработки данных: `CSV`, `DataFrames`, `RDatasets`, `FileIO`, `Clustering`, `NearestNeighbors`, `MultivariateStats`, `Plots`.
 
 ## Задачи
 
-Перечисляются конкретные шаги, которые необходимо выполнить для достижения цели.
+1. Научиться считывать и записывать данные в форматах CSV и текстовом.
+2. Освоить структуры `DataFrame` и `Dict` для хранения и группировки данных.
+3. Изучить обработку пропущенных значений (`missing`).
+4. Реализовать кластеризацию методом k-средних на данных о недвижимости.
+5. Реализовать поиск k ближайших соседей.
+6. Применить метод главных компонент (PCA) для снижения размерности.
+7. Построить линейную регрессию.
 
 ## Объект и предмет исследования
 
-Кратко описывается, что исследуется и в каком аспекте.
+**Объект:** данные о транзакциях с недвижимостью в районе Сакраменто (`houses.csv`), а также учебные наборы (`programminglanguages.csv`, `iris`).
+
+**Предмет:** методы обработки, визуализации и анализа табличных данных в Julia.
 
 ## Методы исследования
 
-Указываются основные методы, используемые в работе (экспериментальные, расчётные, моделирование и т.д.).
+Экспериментальные: выполнение кода в среде Julia 1.12, анализ выходных данных и графиков. Расчётные: статистические методы (среднее, корреляция), алгоритмы машинного обучения без учителя (k-means, kNN, PCA).
 
 ## Схема выполнения работы
 
-На рис. -@fig-flowchart представлена общая последовательность действий при выполнении работы.
-
-
-::: {#fig-flowchart}
-
-```{mermaid}
-%%| fig-width: 100%
+```mermaid
 graph TD
-    A@{ shape: circle, label: "Начало" } --> B[Выполнить действие]
-    B --> C[Описать, что конкретно сделано]
-    C --> D[Подтвердить скриншотом]
-    D --> E[Занести в отчёт]
-    E --> F[Поместить в git-репозиторий]
+    A@{ shape: circle, label: "Начало" } --> B[Установить пакеты]
+    B --> C[Считать данные из CSV]
+    C --> D[Выполнить обработку и анализ]
+    D --> E[Построить графики]
+    E --> F[Задокументировать результаты]
     F --> G[Сделать релиз git]
     G --> J@{ shape: dbl-circ, label: "Конец" }
 ```
 
-Блок-схема выполнения лабораторной работы
-
-:::
+---
 
 # Теоретическая часть
 
-Здесь излагаются теоретические сведения, необходимые для понимания работы. Это может быть описание файловой системы, алгоритмов, физических законов и т.п.
+## Пакеты Julia для работы с данными
 
-Например, в табл. -@tbl-std-dir приведено краткое описание стандартных каталогов Unix.
+**CSV.jl** — чтение и запись разделённых текстовых файлов. `CSV.File(source)` возвращает таблицу Tables.jl, `CSV.write(path, df)` сохраняет `DataFrame` .
 
-| Имя каталога | Описание каталога                                                                                                          |
-|--------------|----------------------------------------------------------------------------------------------------------------------------|
-| `/`          | Корневая директория, содержащая всю файловую систему                                                                       |
-| `/bin`       | Основные системные утилиты, необходимые как в однопользовательском режиме, так и при обычной работе всем пользователям     |
-| `/etc`       | Общесистемные конфигурационные файлы и файлы конфигурации установленных программ                                           |
-| `/home`      | Содержит домашние директории пользователей, которые, в свою очередь, содержат персональные настройки и данные пользователя |
-| `/media`     | Точки монтирования для сменных носителей                                                                                   |
-| `/root`      | Домашняя директория пользователя `root`                                                                                    |
-| `/tmp`       | Временные файлы                                                                                                            |
-| `/usr`       | Вторичная иерархия для данных пользователя                                                                                 |
+**DataFrames.jl** — центральная структура табличных данных. Поддерживает фильтрацию, группировку (`groupby`), агрегацию (`combine`), соединение (`join`), обработку `missing` .
 
-: Описание некоторых каталогов файловой системы GNU Linux {#tbl-std-dir}
+**RDatasets.jl** — доступ к наборам данных R через `dataset("pkg", "name")` .
 
-Более подробно про Unix см. в [@tanenbaum_book_modern-os_ru; @robbins_book_bash_en; @zarrelli_book_mastering-bash_en; @newham_book_learning-bash_en].
+## Метод k-средних
+
+Минимизирует суммарное квадратичное отклонение точек от центров:
+
+$$V = \sum_{i=1}^{k} \sum_{x \in S_i} \|x - \mu_i\|^2$$
+
+Пакет `Clustering.jl` реализует `kmeans(X, k)`, возвращая `KmeansResult` с полями `centers`, `assignments` .
+
+## Метод k ближайших соседей
+
+`NearestNeighbors.jl` строит `KDTree` для низкоразмерных данных; `knn(tree, point, k)` возвращает индексы и расстояния ближайших соседей .
+
+## Метод главных компонент
+
+`MultivariateStats.jl`: `fit(PCA, X; maxoutdim)` обучает модель, `predict(M, X)` проецирует данные, `reconstruct(M, Y)` восстанавливает .
+
+## Линейная регрессия
+
+Коэффициенты $a, b$ для $y = ax + b$ вычисляются через корреляцию и стандартные отклонения:
+
+$$a = r \frac{\sigma_y}{\sigma_x}, \quad b = \bar{y} - a\bar{x}$$
+
+---
 
 # Материалы и методы
 
-В этом разделе описывается, как именно выполнялась работа:
+- **Среда:** Julia 1.12.7, ОС Windows.
+- **Пакеты:** `CSV`, `DataFrames`, `Statistics`, `Plots`, `Clustering`, `NearestNeighbors`, `MultivariateStats`, `RDatasets`.
+- **Данные:** `houses.csv` (транзакции с недвижимостью, Сакраменто), `programminglanguages.csv`, встроенный `iris`.
 
-- оборудование, программное обеспечение, реактивы;
-- последовательность действий, настройки параметров;
-- методы сбора и обработки данных.
-
+---
 
 # Выполнение лабораторной работы
 
-Описываются проведённые действия.
+## 1. Считывание и запись данных
 
-Каждый шаг документируется скриншотом (рис. -@fig-001).
+```julia
+using Pkg
+Pkg.add(["CSV", "DataFrames", "RDatasets", "FileIO"])
+using CSV, DataFrames, DelimitedFiles
 
-![V Сольвеевский конгресс (1927) «Электроны и фотоны»](image/solvay.jpg){#fig-001 width=70%}
+P = CSV.File("programminglanguages.csv") |> DataFrame
 
-Каждый скриншот должен иметь подпись.
-На каждый скриншот должна быть ссылка.
+function language_created_year_v2(P, language::String)
+    loc = findfirst(lowercase.(P[:, 2]) .== lowercase(language))
+    return P[loc, 1]
+end
+language_created_year_v2(P, "julia")
+
+Tx = readdlm("programminglanguages.csv", ',')
+CSV.write("programming_languages_data2.csv", P)
+writedlm("programming_languages_data2.txt", Tx, '-')
+```
+
+## 2. Словари и DataFrames
+
+```julia
+using DataFrames, CSV
+
+# Словарь: год → список языков
+dict = Dict{Integer, Vector{String}}()
+for i in 1:size(P, 1)
+    year, lang = P[i, :]
+    if year in keys(dict)
+        dict[year] = push!(dict[year], lang)
+    else
+        dict[year] = [lang]
+    end
+end
+
+# DataFrame
+df = DataFrame(year = P[:, 1], language = P[:, 2])
+describe(df)
+```
+
+## 3. Обработка missing
+
+```julia
+using Statistics
+
+a = missing
+typeof(a)
+a + 1  # missing
+
+foods = ["apple", "cucumber", "tomato", "banana"]
+calories = [missing, 47, 22, 105]
+mean(calories)               # missing
+mean(skipmissing(calories))  # 58.0
+
+prices = [0.85, 1.6, 0.8, 0.6]
+dataframe_calories = DataFrame(item=foods, calories=calories)
+dataframe_prices   = DataFrame(item=foods, price=prices)
+DF = join(dataframe_calories, dataframe_prices, on=:item)
+```
+
+## 4. Кластеризация k-средних
+
+```julia
+using CSV, DataFrames, Statistics, Plots, Clustering
+
+houses = CSV.File("houses.csv") |> DataFrame
+
+# График до фильтрации (рис. 1)
+plot(size=(500,500), legend=false)
+scatter(houses[!, :sq__ft], houses[!, :price], markersize=3)
+
+# Фильтрация артефактов
+filter_houses = houses[houses[!, :sq__ft] .> 0, :]
+scatter(filter_houses[!, :sq__ft], filter_houses[!, :price], markersize=3)
+
+# Средняя цена по типу (замена удалённой by)
+combine(groupby(filter_houses, :type), :price => mean => :mean_price)
+
+# Подготовка матрицы
+X = Matrix{Float64}(filter_houses[:, [:latitude, :longitude]])'
+k = length(unique(filter_houses[!, :zip]))
+C = kmeans(X, k)
+
+df = DataFrame(cluster=C.assignments,
+               city=filter_houses[!, :city],
+               latitude=filter_houses[!, :latitude],
+               longitude=filter_houses[!, :longitude],
+               zip=filter_houses[!, :zip])
+
+# Визуализация кластеров (рис. 3)
+clusters_figure = plot(legend=false)
+for i in 1:k
+    ch = df[df[!, :cluster] .== i, :]
+    scatter!(clusters_figure, ch[!, :latitude], ch[!, :longitude], markersize=4)
+end
+xlabel!("Latitude"); ylabel!("Longitude")
+title!("Houses color-coded by cluster")
+```
+
+**Рис. 1.** Цены на недвижимость в зависимости от площади (до фильтрации)
+
+![Рис. 1](image/fig1_scatter_before.png){#fig-001 width=70%}
+
+**Рис. 2.** Цены на недвижимость после исключения артефактов (`sq__ft > 0`)
+
+![Рис. 2](image/fig2_scatter_after.png){#fig-002 width=70%}
+
+**Рис. 3.** Кластеризация объектов недвижимости по географическому расположению (k = число zip-кодов)
+
+![Рис. 3](image/fig3_clusters.png){#fig-003 width=70%}
+
+**Рис. 4.** Раскраска по почтовому индексу
+
+![Рис. 4](image/fig4_zip.png){#fig-004 width=70%}
+
+## 5. Метод k ближайших соседей
+
+```julia
+using NearestNeighbors, Statistics
+
+X = Matrix{Float64}(houses[:, [:latitude, :longitude]])'
+tree = KDTree(X)
+idx, dists = knn(tree, X[:, 100], 5, true)
+mean(houses[idx, :price])
+
+scatter(houses[!, :latitude], houses[!, :longitude])
+scatter!(houses[idx, :latitude], houses[idx, :longitude], markersize=6)
+```
+
+**Рис. 5.** Определение соседей объекта недвижимости (id = 100, k = 5)
+
+![Рис. 5](image/fig5_knn.png){#fig-005 width=70%}
+
+## 6. Метод главных компонент (PCA)
+
+```julia
+using MultivariateStats, Plots
+
+F = Matrix{Float64}(houses[:, [:sq__ft, :price]])'
+M  = fit(PCA, F; maxoutdim=1)
+Y  = predict(M, F)
+Xr = reconstruct(M, Y)
+
+scatter(F[1, :], F[2, :], markersize=2)
+scatter!(Xr[1, :], Xr[2, :], markersize=2)
+```
+
+**Рис. 6.** Определение главных компонент для данных по объектам недвижимости
+
+![Рис. 6](image/fig6_pca.png){#fig-006 width=70%}
+
+## 7. Линейная регрессия
+
+```julia
+using Statistics, Plots
+
+xvals = repeat(1:0.5:10, inner=2)
+yvals = 3 .+ xvals .+ 2 .* rand(length(xvals)) .- 1
+
+function find_best_fit(x, y)
+    meanx, meany = mean(x), mean(y)
+    stdx, stdy   = std(x), std(y)
+    r = cor(x, y)
+    a = r * stdy / stdx
+    b = meany - a * meanx
+    return a, b
+end
+
+a, b = find_best_fit(xvals, yvals)
+scatter(xvals, yvals, color=:black, legend=false)
+plot!(xvals, a .* xvals .+ b, color=:red)
+```
+
+**Рис. 7.** Исходные данные для линейной регрессии
+
+![Рис. 7](image/fig7_reg_scatter.png){#fig-007 width=70%}
+
+**Рис. 8.** Линейная регрессия: исходные точки и подобранная прямая
+
+![Рис. 8](image/fig8_reg_line.png){#fig-008 width=70%}
+
+---
 
 # Результаты
 
-Здесь приводятся объективные данные, полученные в ходе работы.
-Это могут быть таблицы с измерениями, графики, выводы программ, скриншоты.
-Без интерпретации --- только констатация фактов.
+1. **Чтение/запись CSV** выполнены успешно; файлы `programming_languages_data2.csv` и `programming_languages_data2.txt` созданы.
+2. **Группировка в словарь** позволила получить для каждого года список языков, созданных в этом году.
+3. **`describe(df)`** вывел статистику по столбцам (mean, min, median, max, nmissing, eltype).
+4. **Обработка `missing`:** `mean(calories)` вернул `missing`; `mean(skipmissing(calories))` вернул `58.0`. `join` объединил таблицы калорий и цен по ключу `item`.
+5. **k-средние:** при `k = length(unique(zip))` алгоритм разбил дома на кластеры; визуализация (рис. 3) показывает пространственное распределение, согласующееся с zip-кодами (рис. 4).
+6. **kNN:** для точки `X[:, 100]` найдены 5 ближайших соседей; средняя цена по ним вычислена.
+7. **PCA:** одна главная компонента объясняет основную дисперсию пары `(sq__ft, price)`; восстановленные точки образуют прямую (рис. 6).
+8. **Линейная регрессия:** коэффициенты `a, b` подобраны через корреляцию и стандартные отклонения; прямая визуально соответствует данным (рис. 8).
+
+---
 
 # Обсуждение результатов
 
-В этом разделе проводится анализ полученных результатов:
+**Кластеризация.** Количество кластеров, выбранное как число уникальных zip-кодов, даёт интерпретируемое разбиение: кластеры примерно соответствуют районам города. Однако k-means чувствителен к выбросам и требует предварительной фильтрации артефактов (нулевая площадь). Без фильтрации точки с `sq__ft = 0` искажают центры кластеров.
 
-- сопоставление с теоретическими ожиданиями;
-- сравнение с данными других авторов;
-- объяснение возможных отклонений, погрешностей;
-- практическая значимость результатов.
+**kNN.** Метод не требует обучения, но вычислительно дороже при больших `n`; `KDTree` снижает сложность поиска. Результат зависит от выбора `k`: при малых `k` — высокая дисперсия, при больших — смещение.
+
+**PCA.** Одна компонента для двумерных данных `(sq__ft, price)` ожидаемо объясняет большую часть дисперсии, поскольку площадь и цена коррелированы. PCA полезен для визуализации и сжатия, но интерпретируемость компонент снижается.
+
+**Линейная регрессия.** Ручная реализация через `cor` и `std` эквивалентна МНК для парной регрессии. На реальных данных `houses.csv` связь `price ~ sq__ft` нелинейна на больших площадях, поэтому линейная модель может давать систематическую ошибку.
+
+**Ограничения.** Использованные данные (`houses.csv`) содержат выбросы и пропуски; для продуктивного анализа требуется более тщательная предобработка (нормализация, обработка `missing`, удаление аномалий).
+
+---
 
 # Заключение
 
-Кратко, по пунктам, перечисляются главные итоги работы:
+- **Цель достигнута:** освоены пакеты Julia для обработки данных, кластеризации, снижения размерности и регрессии.
+- **Получены результаты:** фильтрация артефактов, группировка, k-means, kNN, PCA, линейная регрессия.
+- **Рекомендации:** для дальнейшей работы — освоить `MLJ.jl` для построения воспроизводимых ML-пайплайнов, изучить методы выбора `k` (silhouette, elbow), применить нормализацию признаков перед кластеризацией.
 
-- Достигнута ли поставленная цель;
-- Какие конкретные результаты получены;
-- Рекомендации по применению или направления для дальнейших исследований.
+---
 
 # Список литературы {.unnumbered}
 
 ::: {#refs}
 :::
 
+---
+
 \appendix
 
-# Что выносится в приложения {.appendix}
+# Приложение А. Полные листинги кода {.appendix}
 
-При необходимости сюда выносятся:
+## А.1. Считывание и запись данных
 
-- листинги программ;
-- большие таблицы с исходными данными;
-- промежуточные выкладки;
-- акты внедрения и т.п.
+```julia
+using Pkg
+Pkg.add(["CSV", "DataFrames", "RDatasets", "FileIO"])
+using CSV, DataFrames, DelimitedFiles
 
-Каждое приложение начинается с новой страницы и имеет заголовок (например, «Приложение А. Листинг программы»).
+P = CSV.File("programminglanguages.csv") |> DataFrame
+
+function language_created_year(P, language::String)
+    loc = findfirst(P[:, 2] .== language)
+    return P[loc, 1]
+end
+language_created_year(P, "Python")
+
+function language_created_year_v2(P, language::String)
+    loc = findfirst(lowercase.(P[:, 2]) .== lowercase(language))
+    return P[loc, 1]
+end
+language_created_year_v2(P, "julia")
+
+Tx = readdlm("programminglanguages.csv", ',')
+CSV.write("programming_languages_data2.csv", P)
+writedlm("programming_languages_data2.txt", Tx, '-')
+P_new_delim = readdlm("programming_languages_data2.txt", '-')
+```
+
+## А.2. Словари
+
+```julia
+dict = Dict{Integer, Vector{String}}()
+for i in 1:size(P, 1)
+    year, lang = P[i, :]
+    if year in keys(dict)
+        dict[year] = push!(dict[year], lang)
+    else
+        dict[year] = [lang]
+    end
+end
+dict[2003]
+```
+
+## А.3. DataFrames и describe
+
+```julia
+using DataFrames
+df = DataFrame(year = P[:, 1], language = P[:, 2])
+df[!, :year]
+describe(df)
+```
+
+## А.4. RDatasets
+
+```julia
+using RDatasets
+iris = dataset("datasets", "iris")
+typeof(iris)
+describe(iris)
+```
+
+## А.5. Missing values
+
+```julia
+using Statistics
+a = missing
+typeof(a)
+a + 1
+
+foods = ["apple", "cucumber", "tomato", "banana"]
+calories = [missing, 47, 22, 105]
+typeof(calories)
+mean(calories)
+mean(skipmissing(calories))
+
+prices = [0.85, 1.6, 0.8, 0.6]
+dataframe_calories = DataFrame(item=foods, calories=calories)
+dataframe_prices   = DataFrame(item=foods, price=prices)
+DF = join(dataframe_calories, dataframe_prices, on=:item)
+```
+
+## А.6. FileIO и ImageIO
+
+```julia
+using FileIO
+import Pkg
+Pkg.add("ImageIO")
+X1 = load("julialogo.png")
+@show typeof(X1)
+@show size(X1)
+```
+
+## А.7. k-средние (полный листинг)
+
+```julia
+import Pkg
+Pkg.add(["DataFrames", "Statistics", "Plots", "Clustering"])
+using DataFrames, CSV, Statistics, Plots, Clustering
+
+houses = CSV.File("houses.csv") |> DataFrame
+
+plot(size=(500,500), legend=false)
+scatter(houses[!, :sq__ft], houses[!, :price], markersize=3)
+
+filter_houses = houses[houses[!, :sq__ft] .> 0, :]
+scatter(filter_houses[!, :sq__ft], filter_houses[!, :price], markersize=3)
+
+combine(groupby(filter_houses, :type), :price => mean => :mean_price)
+
+X = Matrix{Float64}(filter_houses[:, [:latitude, :longitude]])'
+k = length(unique(filter_houses[!, :zip]))
+C = kmeans(X, k)
+
+df = DataFrame(cluster=C.assignments,
+               city=filter_houses[!, :city],
+               latitude=filter_houses[!, :latitude],
+               longitude=filter_houses[!, :longitude],
+               zip=filter_houses[!, :zip])
+
+clusters_figure = plot(legend=false)
+for i in 1:k
+    ch = df[df[!, :cluster] .== i, :]
+    scatter!(clusters_figure, ch[!, :latitude], ch[!, :longitude], markersize=4)
+end
+xlabel!("Latitude"); ylabel!("Longitude")
+title!("Houses color-coded by cluster")
+
+unique_zips = unique(filter_houses[!, :zip])
+zips_figure = plot(legend=false)
+for uzip in unique_zips
+    subs = filter_houses[filter_houses[!, :zip] .== uzip, :]
+    scatter!(zips_figure, subs[!, :latitude], subs[!, :longitude])
+end
+xlabel!("Latitude"); ylabel!("Longitude")
+title!("Houses color-coded by zip code")
+```
+
+## А.8. kNN (полный листинг)
+
+```julia
+using NearestNeighbors, Statistics
+
+X = Matrix{Float64}(houses[:, [:latitude, :longitude]])'
+tree = KDTree(X)
+idx, dists = knn(tree, X[:, 100], 5, true)
+mean(houses[idx, :price])
+
+scatter(houses[!, :latitude], houses[!, :longitude])
+scatter!(houses[idx, :latitude], houses[idx, :longitude], markersize=6)
+```
+
+## А.9. PCA (полный листинг)
+
+```julia
+using MultivariateStats, Plots
+
+F = Matrix{Float64}(houses[:, [:sq__ft, :price]])'
+M  = fit(PCA, F; maxoutdim=1)
+Y  = predict(M, F)
+Xr = reconstruct(M, Y)
+
+scatter(F[1, :], F[2, :], markersize=2)
+scatter!(Xr[1, :], Xr[2, :], markersize=2)
+```
+
+## А.10. Линейная регрессия (полный листинг)
+
+```julia
+using Statistics, Plots
+
+xvals = repeat(1:0.5:10, inner=2)
+yvals = 3 .+ xvals .+ 2 .* rand(length(xvals)) .- 1
+scatter(xvals, yvals, color=:black, legend=false)
+
+function find_best_fit(x, y)
+    meanx, meany = mean(x), mean(y)
+    stdx, stdy   = std(x), std(y)
+    r = cor(x, y)
+    a = r * stdy / stdx
+    b = meany - a * meanx
+    return a, b
+end
+
+a, b = find_best_fit(xvals, yvals)
+scatter(xvals, yvals, color=:black, legend=false)
+plot!(xvals, a .* xvals .+ b, color=:red)

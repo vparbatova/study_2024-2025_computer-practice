@@ -1,0 +1,46 @@
+year,languages
+1951,Regional Assembly Language
+1952,Autocode
+1954,IPL
+1955,FLOW-MATIC
+1957,FORTRAN; COMTRAN
+1958,LISP; ALGOL 58
+1959,FACT; COBOL; RPG
+1962,APL; Simula; SNOBOL
+1963,CPL
+1964,Speakeasy; BASIC; PL/I
+1966,JOSS
+1967,BCPL
+1968,Logo
+1969,B
+1970,Pascal; Forth
+1972,C; Smalltalk; Prolog
+1973,ML
+1975,Scheme
+1978,SQL 
+1980,C++ 
+1983,Ada
+1984,Common Lisp; MATLAB; dBase III
+1985,Eiffel
+1986,Objective-C; LabVIEW ; Erlang
+1987,Perl
+1988,Tcl; Wolfram Language 
+1989,FL 
+1990,Haskell
+1991,Python; Visual Basic
+1993,Lua; R
+1994,CLOS 
+1995,Ruby; Ada 95; Java; Delphi ; JavaScript; PHP
+1997,Rebol
+2000,ActionScript
+2001,C#; D
+2002,Scratch
+2003,Groovy; Scala
+2005,F#
+2006,PowerShell
+2007,Clojure
+2009,Go
+2010,Rust
+2011,Dart; Kotlin; Red; Elixir
+2012,Julia
+2014,Swift
